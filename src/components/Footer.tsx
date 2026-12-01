@@ -78,7 +78,8 @@ export const Footer = () => {
         </Reveal>
 
         <div className="mt-16 flex flex-col gap-2 border-t border-border pt-6 font-mono text-xs text-muted-foreground sm:flex-row sm:justify-between">
-          <p>
+          {/* The pre-rendered year is the build year; let the browser's year replace it without a hydration error */}
+          <p suppressHydrationWarning>
             © {currentYear} Konstantinos Oikonomou · {t("footer.location")}
           </p>
           <p>{t("footer.built")}</p>

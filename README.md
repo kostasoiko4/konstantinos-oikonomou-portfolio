@@ -53,8 +53,17 @@ Text content lives in `src/i18n/translations.ts`. Both languages share the same 
   When moving to a custom domain, change it there and rebuild.
 - **Head tags:** English defaults are static in `index.html` for crawlers and link previews.
   `src/pages/Index.tsx` swaps the language-specific ones (title, description, canonical, og:locale) at runtime.
+- **Pre-rendered page:** `npm run build` also renders the English page into `dist/index.html`
+  (`src/entry-server.tsx` → `scripts/prerender.mjs`), so crawlers that don't run JavaScript (Bing, ChatGPT, Perplexity)
+  read the full content. The browser attaches to that HTML instead of rendering again (`src/main.tsx`).
+  The Greek URL clears it and renders Greek. Anything rendered must work without `window`/`document`
+  at render time: keep browser APIs in effects and event handlers.
 - **Structured data:** `Person`, `ProfilePage`, `WebSite` and the portrait `ImageObject`, in `index.html`.
-  Update the credentials or employer there when they change.
+  Update the credentials or employer there when they change. The `WebSite` `alternateName` ends with the bare host name,
+  Google's suggested fallback when it won't show the preferred site name.
+- **Favicon:** `favicon.ico` (16/32/48) and `favicon-96x96.png` are the gold "KO" on a transparent background,
+  because Google draws favicons inside a white circle. `apple-touch-icon.png` and the manifest icons keep the dark tile.
+  All are made from `icon-512.png`.
 - **Sitemap and robots:** generated at build time by the `seo-files` plugin in `vite.config.ts`.
 - **Languages:** each language has its own URL, linked with `hreflang` in `index.html` and the sitemap.
 - **Hosting (`firebase.json`):** no catch-all rewrite, so unknown URLs return a real 404.

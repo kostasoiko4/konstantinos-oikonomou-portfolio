@@ -59,9 +59,14 @@
     <link rel="me" href="https://github.com/kostasoiko4" />
     <link rel="me" href="https://www.linkedin.com/in/konstantinos-oikonomou-a5a2b3225/" />
 
-    <!-- Icons and app manifest -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <!--
+      Icons and app manifest.
+      The favicons (browser tab, Google results) are the gold "KO" on a transparent background:
+      Google draws favicons inside a white circle, and a dark background there shows up as a dark disc in a white ring.
+      The home-screen icons (apple-touch-icon, manifest) keep the solid dark tile.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#121212" />
@@ -95,7 +100,7 @@
             "@id": "%VITE_SITE_URL%/#website",
             "url": "%VITE_SITE_URL%/",
             "name": "Konstantinos Oikonomou",
-            "alternateName": "Κωνσταντίνος Οικονόμου",
+            "alternateName": ["Κωνσταντίνος Οικονόμου", "%VITE_SITE_HOST%"],
             "inLanguage": ["en", "el"],
             "publisher": { "@id": "%VITE_SITE_URL%/#person" }
           },
@@ -122,7 +127,7 @@
             "@type": "Person",
             "@id": "%VITE_SITE_URL%/#person",
             "name": "Konstantinos Oikonomou",
-            "alternateName": "Κωνσταντίνος Οικονόμου",
+            "alternateName": ["Κωνσταντίνος Οικονόμου", "Kostas Oikonomou", "Κώστας Οικονόμου"],
             "givenName": "Konstantinos",
             "familyName": "Oikonomou",
             "jobTitle": "Frontend & Full-Stack Engineer",
@@ -217,7 +222,12 @@
   </head>
 
   <body>
+    <!-- The build fills #root with the English page (scripts/prerender.mjs), so crawlers that don't run JavaScript see the content. -->
     <div id="root"></div>
+    <script>
+      // The pre-rendered page is English. For the Greek version, clear it so the app renders Greek from scratch (src/main.tsx).
+      if (new URLSearchParams(location.search).get("lang") === "el") document.getElementById("root").replaceChildren();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

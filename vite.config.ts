@@ -20,7 +20,7 @@ process.env.VITE_CV_EL_VERSION = fingerprint("Konstantinos-Oikonomou-CV-el.pdf")
 /** Generates robots.txt and sitemap.xml for the configured site address at build time. */
 const seoFiles = (siteUrl: string): Plugin => ({
   name: "seo-files",
-  apply: "build",
+  apply: (_config, { isSsrBuild }) => !isSsrBuild,
   generateBundle() {
     const pages = [`${siteUrl}/`, `${siteUrl}/?lang=el`];
     const alternates = [
@@ -49,8 +49,13 @@ const seoFiles = (siteUrl: string): Plugin => ({
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
+  // Host name alone (e.g. "oikonomou-portfolio.web.app"): the last-resort site name in the WebSite structured data.
+  process.env.VITE_SITE_HOST = new URL(env.VITE_SITE_URL).host;
   return {
     plugins: [react(), seoFiles(env.VITE_SITE_URL)],
+    // The pre-render build (src/entry-server.tsx) runs in Node, which can't import react-helmet-async's
+    // CommonJS build by name, so bundle it in.
+    ssr: { noExternal: ["react-helmet-async"] },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
