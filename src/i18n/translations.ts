@@ -177,7 +177,7 @@ export const translations = {
         earlier: "Earlier roles",
         cv: "Download CV",
         companies: {
-          dotsoft: { name: "Dotsoft", period: "May 2024 - Present" },
+          dotsoft: { name: "Dotsoft", period: "Jun 2024 - Dec 2026" },
           weblogic: { name: "Weblogic", period: "Sep 2022 - May 2024" },
           instashop: { name: "Instashop", period: "Jan 2022 - Mar 2022" },
           renvis: { name: "Renvis", period: "Jul 2021 - Sep 2021" },
@@ -185,7 +185,7 @@ export const translations = {
         roles: {
           dotsoftSenior: {
             title: "Senior Developer",
-            period: "2026 - Present",
+            period: "Jul 2026 - Dec 2026",
             points: [
               "Led the transition from one codebase per installation to a monorepo architecture, now running 10 installations across Sync2myCity, City Events and Act4myCity, delivered under very strict deadlines.",
               "Redesigned and re-architected the KED interoperability platform as a full-stack Next.js application, with end-to-end ownership of architecture, data model, API and testing.",
@@ -194,7 +194,7 @@ export const translations = {
           },
           dotsoftMidSenior: {
             title: "Mid-Senior Developer",
-            period: "May 2025 - 2026",
+            period: "Jun 2025 - Jul 2026",
             points: [
               "Engineered the EKT open data platform with a fully custom interface (React and plain CSS, no UI library), setting the approach for subsequent projects.",
               "Shipped citizen-facing municipal platforms, including a volunteering network and real-time seismic monitoring with public alerts.",
@@ -202,7 +202,7 @@ export const translations = {
           },
           dotsoftMid: {
             title: "Mid-Level Developer",
-            period: "May 2024 - May 2025",
+            period: "Jun 2024 - Jun 2025",
             points: [
               "Developed and maintained web applications for public bodies and organizations, including the Academy of Athens, the Region of Central Macedonia and the Ministry of Ecology and Natural Resources of Azerbaijan.",
               "Digital repositories, research center websites and administration panels in React, Redux Toolkit, Bootstrap and Ant Design.",
@@ -492,7 +492,7 @@ export const translations = {
         earlier: "Προηγούμενες θέσεις",
         cv: "Λήψη βιογραφικού",
         companies: {
-          dotsoft: { name: "Dotsoft", period: "Μάι 2024 - Παρόν" },
+          dotsoft: { name: "Dotsoft", period: "Ιούν 2024 - Δεκ 2026" },
           weblogic: { name: "Weblogic", period: "Σεπ 2022 - Μάι 2024" },
           instashop: { name: "Instashop", period: "Ιαν 2022 - Μαρ 2022" },
           renvis: { name: "Renvis", period: "Ιούλ 2021 - Σεπ 2021" },
@@ -500,7 +500,7 @@ export const translations = {
         roles: {
           dotsoftSenior: {
             title: "Senior Developer",
-            period: "2026 - Παρόν",
+            period: "Ιούλ 2026 - Δεκ 2026",
             points: [
               "Ηγεσία της μετάβασης από ένα codebase ανά εγκατάσταση σε αρχιτεκτονική monorepo, που σήμερα εξυπηρετεί 10 εγκαταστάσεις των Sync2myCity, City Events και Act4myCity, με παράδοση υπό πολύ αυστηρά deadlines.",
               "Επανασχεδιασμός και νέα αρχιτεκτονική της πλατφόρμας διαλειτουργικότητας KED ως full-stack εφαρμογή Next.js, με πλήρη ευθύνη για αρχιτεκτονική, μοντέλο δεδομένων, API και testing.",
@@ -509,7 +509,7 @@ export const translations = {
           },
           dotsoftMidSenior: {
             title: "Mid-Senior Developer",
-            period: "Μάι 2025 - 2026",
+            period: "Ιούν 2025 - Ιούλ 2026",
             points: [
               "Παράδοση της πλατφόρμας ανοικτών δεδομένων του ΕΚΤ με πλήρως custom interface (React και απλό CSS, χωρίς UI library), που καθόρισε την προσέγγιση των επόμενων έργων.",
               "Παράδοση δημοτικών πλατφορμών για πολίτες, όπως δίκτυο εθελοντισμού και παρακολούθηση σεισμικής δραστηριότητας σε πραγματικό χρόνο με ειδοποιήσεις κοινού.",
@@ -517,7 +517,7 @@ export const translations = {
           },
           dotsoftMid: {
             title: "Mid-Level Developer",
-            period: "Μάι 2024 - Μάι 2025",
+            period: "Ιούν 2024 - Ιούν 2025",
             points: [
               "Ανάπτυξη και συντήρηση web εφαρμογών για δημόσιους φορείς και οργανισμούς, όπως η Ακαδημία Αθηνών, η Περιφέρεια Κεντρικής Μακεδονίας και το Υπουργείο Οικολογίας και Φυσικών Πόρων του Αζερμπαϊτζάν.",
               "Ψηφιακά αποθετήρια, ιστότοποι ερευνητικών κέντρων και admin panels σε React, Redux Toolkit, Bootstrap και Ant Design.",
